@@ -1,0 +1,73 @@
+[
+  {
+    "file": "WhatsApp Image 2026-08-27 at 10.50.44 PM (1).jpeg",
+    "product": "ProV Select Indian Raisins (back label)",
+    "fields": {
+      "MRP": "179.00",
+      "MRP_currency": "INR",
+      "Net_Quantity": "200 g",
+      "Unit_Sale_Price": "0.90 per g",
+      "Product_Name": "ProV Select Indian Raisins",
+      "Category": "food/dried fruit",
+      "Country_of_Origin": "India"
+    }
+  },
+  {
+    "file": "WhatsApp Image 2026-08-27 at 10.50.44 PM (2).jpeg",
+    "product": "ProV Select Indian Raisins (back label, close-up)",
+    "fields": {
+      "MRP": "179.00",
+      "MRP_currency": "INR",
+      "Net_Quantity": "200 g",
+      "Unit_Sale_Price": "0.90 per g",
+      "Product_Name": "ProV Select Indian Raisins",
+      "Category": "food/dried fruit",
+      "Country_of_Origin": "India"
+    }
+  },
+  {
+    "file": "WhatsApp Image 2026-08-27 at 10.50.44 PM.jpeg",
+    "product": "ProV Select Indian Raisins (front pack)",
+    "fields": {
+      "MRP": "179.00",
+      "MRP_currency": "INR",
+      "Net_Quantity": "200 g",
+      "Product_Name": "ProV Select Indian Raisins",
+      "Category": "food/dried fruit",
+      "Country_of_Origin": "India"
+    }
+  },
+  {
+    "file": "WhatsApp Image 2026-08-27 at 10.52.44 PM.jpeg",
+    "product": "Generic chips can (US-style nutrition label)",
+    "fields": {
+      "MRP": "NOT SHOWN",
+      "Net_Quantity": "NOT SHOWN",
+      "Product_Name": "Unbranded potato chips (nutrition facts only)",
+      "Category": "food/snack",
+      "Note": "Image shows only Nutrition Facts; no MRP/net-qty/label stamp visible"
+    }
+  },
+  {
+    "file": "WhatsApp Image 2026-08-27 at 10.55.52 PM (1).jpeg",
+    "product": "Lay's Classic Salted (back label)",
+    "fields": {
+      "MRP": "NOT SHOWN",
+      "Net_Quantity": "NOT SHOWN",
+      "Product_Name": "Lay's Classic Salted",
+      "Category": "food/snack",
+      "Note": "N.QTY / B.NO / MFD fields present but blank on this sample"
+    }
+  },
+  {
+    "file": "WhatsApp Image 2026-08-27 at 10.55.52 PM.jpeg",
+    "product": "Lay's Classic Salted (front, EXPORT pack)",
+    "fields": {
+      "MRP": "NOT SHOWN",
+      "Net_Quantity": "170 g",
+      "Product_Name": "Lay's Classic Salted",
+      "Category": "food/snack",
+      "Note": "Export unit: NET WT. 170 g stamped; no MRP (export pack)"
+    }
+  }
+]

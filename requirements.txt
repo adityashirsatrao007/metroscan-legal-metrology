@@ -1,0 +1,10 @@
+torch
+torchvision
+transformers
+accelerate
+bitsandbytes
+sentencepiece
+pillow
+pytesseract
+qwen-vl-utils
+huggingface_hub
