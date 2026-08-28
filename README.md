@@ -181,17 +181,19 @@ huggingface-cli login   # paste your HF token from https://huggingface.co/settin
 
 ## 7. How to Run
 
-Put label images (`.jpg/.jpeg/.png`) in this folder, then:
+Label images live in `data/images/`. To run extraction:
 
 ```bash
 python extract_price.py
+# optional: custom paths
+python extract_price.py --input data/images --output data/results/extraction_results.json
 ```
 
 The script will:
-1. OCR every image (Tesseract multi-variant),
+1. OCR every image in `data/images/` (Tesseract multi-variant),
 2. send the OCR text to `Qwen/Qwen2-1.5B-Instruct` for structured extraction,
 3. validate MRP against the OCR context,
-4. print a per-image summary and write `extraction_results.json`.
+4. print a per-image summary and write `data/results/extraction_results.json`.
 
 Expected console tail:
 
@@ -200,7 +202,7 @@ Expected console tail:
   ─────────────────────────────────────────────────────────────────
   1   ProV Select Indian Raisins         ₹179.00    200 g    India
   ...
-  Results saved → extraction_results.json
+  Results saved → data/results/extraction_results.json
 ```
 
 ### 7.1 Using the vision model directly (most accurate, GPU ≥ 6 GB)
@@ -264,8 +266,9 @@ country of origin, FSSAI license number. Output the raw text.
 
 ## 9. Compliance Rule Engine (the part to finish)
 
-Consume `extraction_results.json` and emit **PASS / FAIL / REVIEW** per rule
-from the Packaged Commodities Rules, 2011:
+Full specification lives in **[`docs/compliance_rules.md`](docs/compliance_rules.md)**.
+In short: consume `data/results/extraction_results.json` and emit
+**PASS / FAIL / REVIEW** per rule from the Packaged Commodities Rules, 2011:
 
 1. **MRP declared** — `MRP` present and numeric.
 2. **MRP wording** — contains "Max Retail Price incl. of all taxes" (or equivalent).
@@ -303,20 +306,28 @@ exact address completeness).
 ## 11. File Structure
 
 ```
-<folder>/
-├── README.md               # this file
-├── requirements.txt        # python deps
-├── download_models.py      # one-shot HF model downloader
-├── extract_price.py        # OCR + HF LLM extraction pipeline
-├── extraction_results.json # output (per image fields)
-└── *.jpeg                  # input label images
+metroscan-legal-metrology/
+├── README.md                  # this file (setup, models, prompts, spec)
+├── requirements.txt           # python deps
+├── download_models.py         # one-shot Hugging Face model downloader
+├── extract_price.py           # OCR + HF LLM extraction pipeline
+├── .gitignore
+├── LICENSE
+├── data/
+│   ├── images/                # input label images (6 samples)
+│   └── results/
+│       └── extraction_results.json   # output (per-image fields)
+└── docs/
+    └── compliance_rules.md    # full compliance rule-engine spec (Section 9)
 ```
 
 ---
 
 ## 12. TODO for the person finishing this
 
-1. Implement Section 9 rule engine → `compliance_check.py`.
+1. Implement the rule engine from `docs/compliance_rules.md` →
+   `compliance_check.py` (reads `data/results/extraction_results.json`,
+   writes `data/results/compliance_report.json` + optional PDF).
 2. Generate PDF report from results.
 3. (Optional) Web UI / FastAPI `/docs` like the original METROSCAN spec.
 4. (Optional) Replace Qwen2-1.5B with a fine-tuned NER model for higher accuracy.

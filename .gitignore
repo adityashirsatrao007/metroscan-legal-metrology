@@ -1,0 +1,18 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Hugging Face model cache (downloaded at runtime)
+models/
+~/.cache/huggingface/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local outputs (optional — keep results tracked if you prefer)
+# data/results/

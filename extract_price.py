@@ -277,9 +277,21 @@ def process_image(image_path, tokenizer, model):
 
 
 def main():
-    folder = Path("/home/aditya/Downloads/Tushar")
+    import argparse
+    parser = argparse.ArgumentParser(description="MetroScan AI — label MRP/field extractor")
+    here = Path(__file__).resolve().parent
+    parser.add_argument("--input", default=str(here / "data" / "images"),
+                        help="Folder containing label images (default: data/images)")
+    parser.add_argument("--output", default=str(here / "data" / "results" / "extraction_results.json"),
+                        help="Output JSON path (default: data/results/extraction_results.json)")
+    args = parser.parse_args()
+
+    folder = Path(args.input)
     images = sorted(p for p in folder.iterdir() if p.suffix.lower() in (".jpeg", ".jpg", ".png"))
-    print(f"Found {len(images)} images\n")
+    if not images:
+        print(f"[ERROR] No images found in {folder}")
+        sys.exit(1)
+    print(f"Found {len(images)} images in {folder}\n")
 
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -313,7 +325,8 @@ def main():
         prod = f.get("Product_Name", r["file"][:30])
         print(f"  {i:<3} {prod:<30} {mrp_s:>8} {qty:>10} {origin:>10}")
 
-    out = folder / "extraction_results.json"
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w") as fp:
         json.dump(results, fp, indent=2, ensure_ascii=False, default=str)
     print(f"\n  Results saved → {out}")
